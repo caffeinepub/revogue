@@ -1,0 +1,22 @@
+{
+  "frontend/src/App.tsx": "Main application entry point that sets up QueryClient, InternetIdentityProvider, CartProvider, and TanStack Router with routes for landing, checkout, order confirmation, seller dashboard, and admin panel.",
+  "frontend/src/index.css": "Global styles with OKLCH color system customized for dark theme with near-black backgrounds, light text, and custom gold accent color (#d4af37 equivalent), plus smooth scrolling and Poppins font family.",
+  "frontend/index.html": "HTML entry point with document title \"ReVogue | Premium Pre-Owned Fashion\", dark mode class, and Poppins font preloaded from Google Fonts.",
+  "frontend/tailwind.config.js": "Tailwind configuration extended with custom gold color token, enhanced shadows for card hover effects, custom border radius values, and fadeIn animation keyframes.",
+  "frontend/src/components/layout/Layout.tsx": "Root layout component that wraps all pages with HeaderNav and ProfileSetupDialog, providing consistent navigation and authentication UI across the application.",
+  "frontend/src/components/layout/HeaderNav.tsx": "Fixed header navigation component with ReVogue branding, navigation links, cart indicator, role-based menu items (seller dashboard, admin panel), and authentication button.",
+  "frontend/src/components/auth/AuthButton.tsx": "Authentication button component that handles Internet Identity login/logout, displays user profile name when authenticated, and clears query cache on logout.",
+  "frontend/src/components/auth/ProfileSetupDialog.tsx": "Modal dialog that appears on first login to collect user profile information (display name, email, shipping address) and persists it to the backend.",
+  "frontend/src/components/auth/RequireSeller.tsx": "Route guard component that checks if the user has seller or admin privileges and shows AccessDeniedScreen if unauthorized.",
+  "frontend/src/components/auth/RequireAdmin.tsx": "Route guard component that checks if the user has admin privileges and shows AccessDeniedScreen if unauthorized.",
+  "frontend/src/components/auth/AccessDeniedScreen.tsx": "Reusable access denied screen with clear messaging and a button to return home, used by seller and admin route guards.",
+  "frontend/src/components/shop/ProductGrid.tsx": "Reusable product grid component that displays products with add-to-cart functionality, supporting both static and backend-loaded products.",
+  "frontend/src/pages/LandingPage.tsx": "Landing page with hero section, product grid showing available products from backend, why-us section, and footer with attribution.",
+  "frontend/src/pages/CheckoutPage.tsx": "Checkout page that displays cart items, collects shipping details, requires authentication, and places orders via backend actor with Tailwind v3 compliant classes.",
+  "frontend/src/pages/OrderConfirmationPage.tsx": "Order confirmation page that displays the most recent order details including order ID, status, items, total, and shipping address.",
+  "frontend/src/pages/SellerDashboardPage.tsx": "Seller dashboard with tabs for managing products (add, edit, delete, toggle availability) and viewing orders containing seller's items, protected by RequireSeller guard with safe optional chain handling.",
+  "frontend/src/pages/AdminPanelPage.tsx": "Admin panel with tabs for managing users (change roles), products (toggle availability, delete), and orders (update status), protected by RequireAdmin guard.",
+  "frontend/src/hooks/useCart.ts": "Client-side cart management hook using React Context and localStorage to persist cart items across sessions, using createElement to avoid JSX parsing issues.",
+  "frontend/src/hooks/useUserRole.ts": "Hook that determines user role (admin, seller, buyer) by checking backend role and seller list for UI-based access control.",
+  "frontend/src/hooks/useQueries.ts": "Comprehensive React Query hooks for all backend operations including user profiles, products, orders, and admin functions with proper cache invalidation."
+}

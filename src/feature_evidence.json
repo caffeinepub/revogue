@@ -1,0 +1,114 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-implement-a-user-login-signup-experience-using-internet-identity-ii-including-ui-entry-points-e-g-header-buttons-for-log-in-and-log-out-and-show-the-user-s-authenticated-state-in-the-ui-treat-first-successful-login-as-signup-by-creating-an-initial-user-profile-record-tied-to-the-user-s-principal",
+      "featureTitle": "Implement a user login/signup experience using Internet Identity (II), including UI entry points (e.g., header buttons) for “Log in” and “Log out”, and show the user’s authenticated state in the UI. Treat first successful login as “signup” by creating an initial user profile record tied to the user’s principal.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/auth/AuthButton.tsx",
+        "frontend/src/components/auth/ProfileSetupDialog.tsx",
+        "frontend/src/hooks/useUserRole.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-an-end-to-end-checkout-flow-that-converts-the-current-client-side-cart-interaction-into-a-real-order-placement-process-backed-by-the-motoko-canister-users-can-review-a-cart-provide-checkout-details-minimum-name-email-shipping-address-fields-place-an-order-and-see-an-order-confirmation-persist-orders-in-the-backend-with-a-status-field-e-g-pending-paid-cancelled-even-if-payment-processing-is-not-yet-integrated",
+      "featureTitle": "Implement an end-to-end checkout flow that converts the current client-side cart interaction into a real order placement process backed by the Motoko canister: users can review a cart, provide checkout details (minimum: name, email, shipping address fields), place an order, and see an order confirmation. Persist orders in the backend with a status field (e.g., pending/paid/cancelled) even if payment processing is not yet integrated.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/shop/ProductGrid.tsx",
+        "frontend/src/hooks/useCart.ts",
+        "frontend/src/pages/CheckoutPage.tsx",
+        "frontend/src/pages/LandingPage.tsx",
+        "frontend/src/pages/OrderConfirmationPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-seller-dashboard-that-is-accessible-only-to-authenticated-users-with-the-seller-role-allowing-sellers-to-manage-product-listings-create-edit-publish-unpublish-or-delete-and-to-view-orders-that-include-their-products-at-least-order-id-status-items-and-buyer-provided-shipping-info-as-appropriate",
+      "featureTitle": "Add a seller dashboard that is accessible only to authenticated users with the seller role, allowing sellers to manage product listings (create, edit, publish/unpublish or delete) and to view orders that include their products (at least: order ID, status, items, and buyer-provided shipping info as appropriate).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/auth/RequireSeller.tsx",
+        "frontend/src/pages/SellerDashboardPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-an-admin-panel-that-is-accessible-only-to-authenticated-users-with-the-admin-role-providing-management-capabilities-for-users-at-minimum-view-users-and-change-a-user-s-role-products-view-remove-disable-listings-and-orders-view-all-orders-and-update-order-status",
+      "featureTitle": "Add an admin panel that is accessible only to authenticated users with the admin role, providing management capabilities for users (at minimum: view users and change a user’s role), products (view/remove/disable listings), and orders (view all orders and update order status).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/auth/RequireAdmin.tsx",
+        "frontend/src/pages/AdminPanelPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-introduce-client-side-navigation-for-the-new-authenticated-areas-checkout-seller-dashboard-admin-panel-while-preserving-the-existing-revogue-landing-page-behavior-and-styling-keep-user-facing-text-in-english-across-all-new-screens-and-messages",
+      "featureTitle": "Introduce client-side navigation for the new authenticated areas (Checkout, Seller Dashboard, Admin Panel) while preserving the existing ReVogue landing page behavior and styling. Keep user-facing text in English across all new screens and messages.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/auth/AccessDeniedScreen.tsx",
+        "frontend/src/components/layout/HeaderNav.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-12"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

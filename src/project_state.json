@@ -1,0 +1,165 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 5,
+  "summary": "Expand ReVogue from a static marketing/shop landing page to a fuller e-commerce experience including authentication (login/signup), a real checkout flow, and role-based dashboards (seller dashboard and admin panel), in addition to the existing landing page, product grid, cart count, and smooth navigation.",
+  "architectural_notes": [
+    "Static single-page implementation using HTML + CSS + vanilla JS (no framework).",
+    "Use fixed header with anchor links and smooth scrolling for section navigation.",
+    "Cart is a simple in-memory counter updated via DOM (no persistence/backend).",
+    "Responsive layout via CSS grid (auto-fit/minmax) and a mobile breakpoint for hero text."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-create-a-single-page-revogue-landing-page-in-the-react-typescript-frontend-that-matches-the-provided-html-structure-fixed-header-with-logo-revogue-and-nav-links-home-shop-why-us-a-full-height-hero-section-with-headline-and-shop-now-call-to-action-a-trending-now-shop-section-with-a-product-grid-a-why-choose-revogue-section-with-three-feature-tiles-and-a-footer-with-copyright-text",
+      "title": "Create a single-page ReVogue landing page in the React (TypeScript) frontend that matches the provided HTML structure: fixed header with logo “ReVogue” and nav links (Home, Shop, Why Us), a full-height hero section with headline and “Shop Now” call-to-action, a “Trending Now” shop section with a product grid, a “Why Choose ReVogue” section with three feature tiles, and a footer with copyright text.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-dark-theme-with-gold-accent-styling-using-tailwind-css-matching-the-look-and-feel-of-the-provided-css-dark-backgrounds-light-text-gold-hover-accent-card-hover-lift-shadow-responsive-typography",
+      "title": "Implement the dark theme with gold accent styling using Tailwind CSS, matching the look-and-feel of the provided CSS (dark backgrounds, light text, gold hover/accent, card hover lift/shadow, responsive typography).",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-the-hero-background-image-using-the-exact-provided-unsplash-url-and-ensure-it-covers-the-hero-area-with-centered-positioning-cover-center-no-repeat",
+      "title": "Add the Hero background image using the exact provided Unsplash URL and ensure it covers the hero area with centered positioning (cover, center, no-repeat).",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-trending-now-product-grid-as-a-data-driven-list-of-four-products-matching-the-provided-content-image-url-title-size-condition-line-and-price-in-inr-rendered-in-a-responsive-css-grid-auto-fit-minmax-behavior-equivalent",
+      "title": "Implement the “Trending Now” product grid as a data-driven list of four products matching the provided content (image URL, title, size/condition line, and price in INR), rendered in a responsive CSS grid (auto-fit/minmax behavior equivalent).",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-client-side-cart-count-interaction-each-add-to-cart-button-increments-a-cart-item-count-and-a-floating-cart-pill-fixed-to-the-bottom-right-displays-cart-count",
+      "title": "Add a client-side cart count interaction: each “Add to Cart” button increments a cart item count, and a floating cart pill fixed to the bottom-right displays “Cart: <count>”.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-enable-smooth-in-page-navigation-header-shop-scrolls-to-the-shop-section-header-why-us-scrolls-to-the-why-us-section-and-shop-now-scrolls-to-the-shop-section-ensure-scrolling-accounts-for-the-fixed-header-so-section-titles-are-not-hidden",
+      "title": "Enable smooth in-page navigation: header “Shop” scrolls to the shop section, header “Why Us” scrolls to the why-us section, and “Shop Now” scrolls to the shop section; ensure scrolling accounts for the fixed header so section titles are not hidden.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-user-login-signup-experience-using-internet-identity-ii-including-ui-entry-points-e-g-header-buttons-for-log-in-and-log-out-and-show-the-user-s-authenticated-state-in-the-ui-treat-first-successful-login-as-signup-by-creating-an-initial-user-profile-record-tied-to-the-user-s-principal",
+      "title": "Implement a user login/signup experience using Internet Identity (II), including UI entry points (e.g., header buttons) for “Log in” and “Log out”, and show the user’s authenticated state in the UI. Treat first successful login as “signup” by creating an initial user profile record tied to the user’s principal.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-an-end-to-end-checkout-flow-that-converts-the-current-client-side-cart-interaction-into-a-real-order-placement-process-backed-by-the-motoko-canister-users-can-review-a-cart-provide-checkout-details-minimum-name-email-shipping-address-fields-place-an-order-and-see-an-order-confirmation-persist-orders-in-the-backend-with-a-status-field-e-g-pending-paid-cancelled-even-if-payment-processing-is-not-yet-integrated",
+      "title": "Implement an end-to-end checkout flow that converts the current client-side cart interaction into a real order placement process backed by the Motoko canister: users can review a cart, provide checkout details (minimum: name, email, shipping address fields), place an order, and see an order confirmation. Persist orders in the backend with a status field (e.g., pending/paid/cancelled) even if payment processing is not yet integrated.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-seller-dashboard-that-is-accessible-only-to-authenticated-users-with-the-seller-role-allowing-sellers-to-manage-product-listings-create-edit-publish-unpublish-or-delete-and-to-view-orders-that-include-their-products-at-least-order-id-status-items-and-buyer-provided-shipping-info-as-appropriate",
+      "title": "Add a seller dashboard that is accessible only to authenticated users with the seller role, allowing sellers to manage product listings (create, edit, publish/unpublish or delete) and to view orders that include their products (at least: order ID, status, items, and buyer-provided shipping info as appropriate).",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-admin-panel-that-is-accessible-only-to-authenticated-users-with-the-admin-role-providing-management-capabilities-for-users-at-minimum-view-users-and-change-a-user-s-role-products-view-remove-disable-listings-and-orders-view-all-orders-and-update-order-status",
+      "title": "Add an admin panel that is accessible only to authenticated users with the admin role, providing management capabilities for users (at minimum: view users and change a user’s role), products (view/remove/disable listings), and orders (view all orders and update order status).",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-introduce-client-side-navigation-for-the-new-authenticated-areas-checkout-seller-dashboard-admin-panel-while-preserving-the-existing-revogue-landing-page-behavior-and-styling-keep-user-facing-text-in-english-across-all-new-screens-and-messages",
+      "title": "Introduce client-side navigation for the new authenticated areas (Checkout, Seller Dashboard, Admin Panel) while preserving the existing ReVogue landing page behavior and styling. Keep user-facing text in English across all new screens and messages.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create ReVogue single-page site layout (fixed header nav, hero, shop section, why-us section, footer) with dark theme and gold accents",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Implement “Trending Now” product grid with product cards (image, title, size/condition, price) and responsive CSS grid",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Add client-side cart count UI (floating cart pill) and “Add to Cart” button behavior that increments the count",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Enable smooth in-page navigation (Shop Now scroll to #shop; header links to #shop and #why)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Add user authentication system (login/signup)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Implement a real checkout system (end-to-end purchase flow)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Add a seller dashboard (manage listings/orders)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Add an admin panel (site/user/product management)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Add backend user/role management with role-based access control (RBAC) to support at minimum these roles: buyer (default), seller, and admin. Enforce authorization checks in backend methods so only sellers can manage their own listings and only admins can access admin-only operations.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "ReVogue",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

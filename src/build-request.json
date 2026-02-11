@@ -1,0 +1,138 @@
+{
+  "kind": "build_request",
+  "title": "Add authentication, checkout, seller dashboard, and admin panel",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-7",
+      "text": "Implement a user login/signup experience using Internet Identity (II), including UI entry points (e.g., header buttons) for “Log in” and “Log out”, and show the user’s authenticated state in the UI. Treat first successful login as “signup” by creating an initial user profile record tied to the user’s principal.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Add login/signup system"
+        ]
+      },
+      "acceptanceCriteria": [
+        "When logged out, the app shows a clearly visible “Log in” action that triggers Internet Identity authentication.",
+        "After a successful Internet Identity login, the UI reflects the authenticated state (e.g., shows “Log out” and the principal or a short identifier).",
+        "On a user’s first login, a user profile record is created in the backend and can be retrieved on subsequent sessions.",
+        "When “Log out” is used, the app returns to an anonymous state and protected pages/actions are no longer accessible."
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Add backend user/role management with role-based access control (RBAC) to support at minimum these roles: buyer (default), seller, and admin. Enforce authorization checks in backend methods so only sellers can manage their own listings and only admins can access admin-only operations.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Add seller dashboard",
+          "Add admin panel"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend persists a user profile keyed by Principal and includes a role field with at least buyer/seller/admin.",
+        "A newly created user profile defaults to buyer role.",
+        "Backend methods that mutate seller data reject calls from non-seller principals.",
+        "Backend methods that perform admin operations reject calls from non-admin principals."
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Implement an end-to-end checkout flow that converts the current client-side cart interaction into a real order placement process backed by the Motoko canister: users can review a cart, provide checkout details (minimum: name, email, shipping address fields), place an order, and see an order confirmation. Persist orders in the backend with a status field (e.g., pending/paid/cancelled) even if payment processing is not yet integrated.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Add real checkout system"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A user can navigate from the cart UI to a dedicated cart/checkout screen and see cart line items and totals.",
+        "Placing an order creates a persisted order record in the backend associated to the buyer principal (or anonymous orders are explicitly disallowed with a prompt to log in).",
+        "After placing an order, the user sees an order confirmation view with an order ID and summary.",
+        "The backend exposes methods to create an order and list the authenticated user’s orders, and these methods work end-to-end from the UI."
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Add a seller dashboard that is accessible only to authenticated users with the seller role, allowing sellers to manage product listings (create, edit, publish/unpublish or delete) and to view orders that include their products (at least: order ID, status, items, and buyer-provided shipping info as appropriate).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Add seller dashboard"
+        ]
+      },
+      "acceptanceCriteria": [
+        "There is a seller dashboard route/page that is blocked for non-seller users (with a clear message and/or redirect).",
+        "Sellers can create and edit product listings and changes persist via backend APIs.",
+        "Sellers only see and can edit their own listings (not other sellers’).",
+        "Sellers can view a list of relevant orders (orders containing their items) via the dashboard."
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Add an admin panel that is accessible only to authenticated users with the admin role, providing management capabilities for users (at minimum: view users and change a user’s role), products (view/remove/disable listings), and orders (view all orders and update order status).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Add admin panel"
+        ]
+      },
+      "acceptanceCriteria": [
+        "There is an admin panel route/page that is blocked for non-admin users (with a clear message and/or redirect).",
+        "Admins can view a list of users and change roles (e.g., promote to seller, promote/demote admin) via backend APIs.",
+        "Admins can view product listings and take an administrative action (e.g., disable/remove) that persists.",
+        "Admins can view all orders and update an order’s status via backend APIs."
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Introduce client-side navigation for the new authenticated areas (Checkout, Seller Dashboard, Admin Panel) while preserving the existing ReVogue landing page behavior and styling. Keep user-facing text in English across all new screens and messages.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Add login/signup system\n\nAdd real checkout system\n\nAdd seller dashboard\n\nAdd admin panel"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The existing landing page (Home/Hero/Trending/Why Us/Footer) remains accessible and visually consistent with the current dark + gold theme.",
+        "Users can navigate to Checkout/Cart, Seller Dashboard, and Admin Panel via clear UI entry points (as appropriate to their role).",
+        "All new pages use English for headings, labels, buttons, and error/empty states.",
+        "Unauthorized access attempts to seller/admin routes are handled gracefully with an English message and no data leakage."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor in backend/main.mo (no additional backend services).",
+    "Do not edit files under frontend/src/components/ui (compose existing Shadcn components instead).",
+    "Do not modify immutable frontend hook paths listed in SYSTEM_CONTEXT; integrate authentication by consuming the existing Internet Identity and actor hooks.",
+    "Do not introduce third-party authentication providers; only Internet Identity is supported."
+  ],
+  "nonGoals": [
+    "Implementing real-time updates (e.g., live order feeds) via WebSockets or similar.",
+    "Integrating external databases (PostgreSQL/MySQL/Mongo/Redis) or non-Motoko backend code.",
+    "Integrating non-Internet-Identity auth (OAuth/social logins).",
+    "Implementing full payment provider integration that requires undisclosed secrets/keys (payment status can remain modeled and persisted even if not captured)."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

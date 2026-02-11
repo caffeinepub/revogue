@@ -1,0 +1,172 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "ReVogue: Internet Identity auth, checkout, seller dashboard, admin panel (frontend)",
+  "requirements": [
+    {
+      "id": "REQ-7",
+      "summary": "Add Internet Identity login/logout UI, display authenticated state, and prompt first-time users to create a profile tied to their principal.",
+      "acceptanceCriteria": [
+        "When logged out, the app shows a clearly visible “Log in” action that triggers Internet Identity authentication.",
+        "After a successful Internet Identity login, the UI reflects the authenticated state (e.g., shows “Log out” and the principal or a short identifier).",
+        "On a user’s first login, a user profile record is created in the backend and can be retrieved on subsequent sessions.",
+        "When “Log out” is used, the app returns to an anonymous state and protected pages/actions are no longer accessible."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/auth/AuthButton.tsx",
+          "operation": "create",
+          "description": "Create a header auth control that uses the existing Internet Identity hook to provide “Log in” and “Log out”, and clears React Query cache on logout to remove protected data from the UI. Use existing shadcn/ui Button styling via composition (do not edit ui components). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useCurrentUserProfile.ts",
+          "operation": "create",
+          "description": "Add a React Query hook that uses the existing actor hook to fetch the current caller profile and exposes loading/fetched flags to prevent first-login modal flash; integrates with getCallerUserProfile(). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/auth/ProfileSetupDialog.tsx",
+          "operation": "create",
+          "description": "Create a first-login profile setup dialog that asks for required profile fields (display name, email, shipping address) and persists them by calling signupOrUpdateProfile() or saveCallerUserProfile(); only shown when authenticated and profile is missing. Compose shadcn/ui Dialog/Input/Button components (do not edit ui components). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useUserRole.ts",
+          "operation": "create",
+          "description": "Create hooks to read authenticated role signals from the backend (e.g., getCallerUserRole(), isCallerAdmin(), and seller detection via getAllSellers()) and normalize them for UI gating. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Refactor the existing fixed header to include the new AuthButton and authenticated state indicator (prefer profile displayName; fallback to a short principal identifier). Mount ProfileSetupDialog globally so it can appear after login without disrupting the landing page look/feel. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Implement a dedicated cart/checkout screen that collects checkout details, places an order via the backend actor, and shows an order confirmation summary.",
+      "acceptanceCriteria": [
+        "A user can navigate from the cart UI to a dedicated cart/checkout screen and see cart line items and totals.",
+        "Placing an order creates a persisted order record in the backend associated to the buyer principal (or anonymous orders are explicitly disallowed with a prompt to log in).",
+        "After placing an order, the user sees an order confirmation view with an order ID and summary.",
+        "The backend exposes methods to create an order and list the authenticated user’s orders, and these methods work end-to-end from the UI."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useCart.ts",
+          "operation": "create",
+          "description": "Implement a client-side cart store (React context + hooks) for adding/removing product IDs, computing totals from loaded products, and clearing cart on successful order placement. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/CheckoutPage.tsx",
+          "operation": "create",
+          "description": "Create a dedicated Cart/Checkout page that renders cart items/totals, collects checkout details (name, email, shipping address), requires authentication (prompt to log in if anonymous), and places an order via actor.placeOrder(). Compose shadcn/ui form components and buttons (do not edit ui components). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/OrderConfirmationPage.tsx",
+          "operation": "create",
+          "description": "Create an order confirmation page that shows an order ID and summary (items, total, shipping address) by reading the most recent order from actor.getBuyerOrders() after successful placement or by loading a specific order if an ID is present in navigation state. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/shop/ProductGrid.tsx",
+          "operation": "create",
+          "description": "Extract the existing “Trending Now” product grid into a reusable component, updated to support adding real backend products (using product IDs needed for checkout) while preserving current landing styling. Compose with existing shadcn/ui Button. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/LandingPage.tsx",
+          "operation": "create",
+          "description": "Move the current landing page (Hero/Trending/Why Us/Footer) from App into a LandingPage component so the app can add checkout routing while preserving existing behavior and styling. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add navigation wiring so users can reach the dedicated checkout screen from the floating cart/header cart control, and route to OrderConfirmationPage on successful order placement, while keeping the landing page as the default view. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Add a seller dashboard page gated to authenticated sellers for managing their listings and viewing relevant orders.",
+      "acceptanceCriteria": [
+        "There is a seller dashboard route/page that is blocked for non-seller users (with a clear message and/or redirect).",
+        "Sellers can create and edit product listings and changes persist via backend APIs.",
+        "Sellers only see and can edit their own listings (not other sellers’).",
+        "Sellers can view a list of relevant orders (orders containing their items) via the dashboard."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/auth/RequireSeller.tsx",
+          "operation": "create",
+          "description": "Create a route/page guard that requires authentication and seller access (detected via backend role signals, e.g., comparing caller principal against getAllSellers() results and/or handling authorization errors), and renders a clear English access-denied message with no data leakage. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/SellerDashboardPage.tsx",
+          "operation": "create",
+          "description": "Create a Seller Dashboard page that lets sellers view/manage their own products (list via getSellerProducts(); create via addProduct(); edit via updateProduct(); publish/unpublish via updateProduct available flag; delete via removeProduct()) and view relevant orders via getSellerOrders(). Compose shadcn/ui Table/Tabs/Dialog/Input/Button (do not edit ui components). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the Seller Dashboard page into client-side navigation with a header entry point shown only when the user is authenticated and recognized as a seller; ensure unauthorized users cannot reach seller content (guarded). Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Add an admin panel page gated to authenticated admins for managing users/roles, products, and orders.",
+      "acceptanceCriteria": [
+        "There is an admin panel route/page that is blocked for non-admin users (with a clear message and/or redirect).",
+        "Admins can view a list of users and change roles (e.g., promote to seller, promote/demote admin) via backend APIs.",
+        "Admins can view product listings and take an administrative action (e.g., disable/remove) that persists.",
+        "Admins can view all orders and update an order’s status via backend APIs."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/auth/RequireAdmin.tsx",
+          "operation": "create",
+          "description": "Create a route/page guard that requires authentication and admin access (via isCallerAdmin()/getCallerUserRole()) and shows a clear English access-denied screen without leaking protected data. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/AdminPanelPage.tsx",
+          "operation": "create",
+          "description": "Create an Admin Panel page with sections for: users (getAllUsers(), adminUpdateUserRole(), adminUpdateUserProfile() as needed), products (getAllProducts(), removeProduct(), updateProduct() to disable via available flag), and orders (getAllOrders(), updateOrderStatus()). Compose shadcn/ui Tabs/Table/Select/Dialog/Button (do not edit ui components). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the Admin Panel page into client-side navigation with a header entry point shown only to authenticated admins; ensure access is guarded and unauthorized navigation shows an English message. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Add client-side navigation to Checkout, Seller Dashboard, and Admin Panel while preserving the existing landing page behavior/styling and keeping all new UI text in English.",
+      "acceptanceCriteria": [
+        "The existing landing page (Home/Hero/Trending/Why Us/Footer) remains accessible and visually consistent with the current dark + gold theme.",
+        "Users can navigate to Checkout/Cart, Seller Dashboard, and Admin Panel via clear UI entry points (as appropriate to their role).",
+        "All new pages use English for headings, labels, buttons, and error/empty states.",
+        "Unauthorized access attempts to seller/admin routes are handled gracefully with an English message and no data leakage."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/router.ts",
+          "operation": "create",
+          "description": "Implement a minimal client-side router (e.g., hash-based) with route definitions for Landing, Checkout, Order Confirmation, Seller Dashboard, and Admin Panel; include helpers for navigation and route state where needed. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/layout/HeaderNav.tsx",
+          "operation": "create",
+          "description": "Create a header navigation component that preserves existing section scroll behavior on the landing page and adds entry points to Checkout, Seller Dashboard, and Admin Panel as appropriate based on authentication/role state. Compose existing shadcn/ui Button where needed (do not edit ui components). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/auth/AccessDeniedScreen.tsx",
+          "operation": "create",
+          "description": "Create a reusable AccessDenied screen component with English messaging used by seller/admin guards and other unauthorized states; ensure it does not render protected data. Compose with existing shadcn/ui components (do not edit ui components). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Integrate the new router and pages into the app shell: keep the landing page as the default route, retain dark+gold styling, and ensure all newly added screens/messages are in English. Verify the component's usage instructions before implementing."
+        }
+      ]
+    }
+  ]
+}
